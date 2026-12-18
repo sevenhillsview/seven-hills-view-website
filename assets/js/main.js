@@ -1,29 +1,78 @@
 /* ==========================================================================
    Seven Hills View — site scripts
    Plain JavaScript, no framework and no build step.
-   1. Contact form: validates the fields, then opens a Messenger chat with
-      the Seven Hills View Facebook Page.
+   1. Contact form: validates the fields, then sends the request to our
+      inbox via FormSubmit (with a prefilled email fallback if sending
+      fails).
    2. Revenue Leak Calculator: updates the estimate as the sliders move.
-   3. Legal sections: opens a policy <details> box when linked by #hash.
+   3. Sample report: the Proof section's sample report card opens a modal
+      with a full fictional sample report.
+   4. Legal sections: opens a policy <details> box when linked by #hash.
    ========================================================================== */
 document.getElementById('contactForm').addEventListener('submit', function(e){
   e.preventDefault();
+  var form = e.target;
   var name=document.getElementById('f-name').value.trim();
   var biz=document.getElementById('f-biz').value.trim();
   var contact=document.getElementById('f-contact').value.trim();
+  var need=document.getElementById('f-need').value;
+  var message=document.getElementById('f-msg').value.trim();
+  var optin=document.getElementById('f-text-optin').checked ? 'Yes' : 'No';
   var status=document.getElementById('formStatus');
-  if(!name||!biz||!contact){
+  var button=document.getElementById('submitBtn');
+  function showStatus(ok, text){
     status.style.display='block';
-    status.style.background='#FDF0EE'; status.style.borderColor='#E5B4AC';
-    status.textContent='Please add your name, business name, and a phone or email so we can reply.';
+    if(ok){
+      status.style.background='#EEF5F0'; status.style.borderColor='#BFD8C6';
+    } else {
+      status.style.background='#FDF0EE'; status.style.borderColor='#E5B4AC';
+    }
+    status.textContent=text;
     status.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  if(!name||!biz||!contact){
+    showStatus(false, 'Please add your name, business name, and a phone or email so we can reply.');
     return;
   }
-  window.open('https://m.me/61596175393561','_blank');
-  status.style.display='block';
-  status.style.background='#EEF5F0'; status.style.borderColor='#BFD8C6';
-  status.textContent='Messenger should now be open in a new tab, chatting with our Facebook Page — say hello and tell us about your business, and we’ll get your free Revenue Leak Report started. If it didn’t open, use the Messenger or email options on this page.';
-  status.scrollIntoView({behavior:'smooth',block:'center'});
+  var originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Sending…';
+  fetch('https://formsubmit.co/ajax/info@sevenhillsview.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      name: name,
+      business: biz,
+      contact: contact,
+      need: need,
+      message: message,
+      'text-optin': optin,
+      _subject: 'Revenue Leak Report request — ' + biz,
+      _template: 'table',
+      _captcha: 'true'
+    })
+  }).then(function(res){
+    if(!res.ok){ throw new Error('Send failed'); }
+    return res.json();
+  }).then(function(){
+    button.disabled = false;
+    button.textContent = originalText;
+    form.reset();
+    showStatus(true, 'Request received — thank you, ' + name + '. We’ll reply to ' + contact + ' within one business day with your free Revenue Leak Report. — Seven Hills View');
+  }).catch(function(){
+    button.disabled = false;
+    button.textContent = originalText;
+    var body = 'Name: ' + name + '\n'
+      + 'Business: ' + biz + '\n'
+      + 'Phone or email: ' + contact + '\n'
+      + 'What I need most: ' + need + '\n'
+      + 'Anything else: ' + message + '\n'
+      + 'Text me about services: ' + optin;
+    window.location.href = 'mailto:info@sevenhillsview.com'
+      + '?subject=' + encodeURIComponent('Free Revenue Leak Report request')
+      + '&body=' + encodeURIComponent(body);
+    showStatus(false, 'We couldn’t send the form directly, so we’ve opened your email app with everything filled in — just press Send there and it comes straight to us. If nothing opened, email us at info@sevenhillsview.com.');
+  });
 });
 // Revenue Leak Calculator
 (function(){
@@ -47,6 +96,32 @@ document.getElementById('contactForm').addEventListener('submit', function(e){
   missed.addEventListener('input',update);
   value.addEventListener('input',update);
   update();
+})();
+// Sample report modal
+(function(){
+  var card=document.getElementById('sampleReportCard');
+  var modal=document.getElementById('sampleModal');
+  var closeBtn=document.getElementById('sampleModalClose');
+  if(!card||!modal||!closeBtn){ return; }
+  function openModal(){
+    modal.classList.add('open');
+    closeBtn.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    card.focus();
+  }
+  card.addEventListener('click', openModal);
+  card.addEventListener('keydown', function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openModal(); }
+  });
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){
+    if(e.target===modal){ closeModal(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && modal.classList.contains('open')){ closeModal(); }
+  });
 })();
 // Open legal box when linked from footer
 function openLegal(){

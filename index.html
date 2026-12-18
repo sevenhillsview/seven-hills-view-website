@@ -195,7 +195,7 @@
       <hr class="gold-rule"/>
     </div>
     <div class="proof-grid">
-      <div class="report" aria-label="Sample monthly report">
+      <div class="report" id="sampleReportCard" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Sample monthly report — tap to see a full sample report">
         <span class="sample-badge">Sample Report — The View</span>
         <h3>Your month, on one page</h3>
         <p>Delivered monthly with every plan. This sample shows the format only — these are not a real client’s results.</p>
@@ -210,6 +210,7 @@
           <div><span>Value of those bookings, at your own prices</span><b>— sample —</b></div>
         </div>
         <p class="sample-note">SAMPLE — format illustration only. Your report carries your real numbers, pulled from your Google Business Profile and call log.</p>
+        <p class="report-hint">Tap to see a full sample report →</p>
       </div>
       <div class="proof-side">
         <div class="demo-card" style="padding:26px">
@@ -366,7 +367,7 @@
   <div class="wrap">
     <div class="contact-grid">
       <div>
-        <p class="kicker" style="color:var(--gold-light)">Let’s Talk — Owner to Owner</p>
+        <p class="kicker" style="color:var(--ivory)">Let’s Talk — Owner to Owner</p>
         <h2>Get your free<br/>Revenue Leak Report.</h2>
         <p>One free report, in plain English: your Google profile side-by-side with 3 nearby rivals, the review gap between you and them, and an estimate of what missed calls may be costing you each month. No obligation, no sales pressure.</p>
         <div class="contact-methods">
@@ -374,11 +375,15 @@
           <a href="mailto:info@sevenhillsview.com?subject=Free%20Revenue%20Leak%20Report%20—%20Seven%20Hills%20View"><span aria-hidden="true">✉</span><span><b>Email us instead</b><span>info@sevenhillsview.com</span></span></a>
         </div>
         <p style="font-size:13.5px;margin-top:20px">Seven Hills View LLC · Based in Phoenix, Arizona · Serving small businesses across the United States<br/>We reply by email or Facebook message. We don’t list a phone number — message us and we’ll arrange a call if you’d like one.</p>
-        <img src="assets/images/logo.png" alt="Seven Hills View logo — ivory and gold serif lettering on deep emerald green, with the tagline Take Your Business To The Next Level" style="max-width:340px;margin-top:24px;border:1px solid rgba(198,166,100,.4)"/>
+        <!-- BRAND BOX: temporary wordmark until the new logo lands -->
+        <div class="brand-box" role="img" aria-label="Seven Hills View — Take your business to the next level">
+          <span class="brand-box-name">SEVEN HILLS VIEW</span>
+          <span class="brand-box-tagline">Take Your Business To The Next Level</span>
+        </div>
       </div>
       <form id="contactForm" novalidate>
         <h3>Request your free Revenue Leak Report</h3>
-        <p>Fill this in and press the button — it opens a Messenger chat with our Facebook Page, where we’ll take it from there. Prefer email? Use the email option on the left instead.</p>
+        <p>Fill this in and press Send — your request comes straight to our inbox and we’ll reply by email or Facebook message. Prefer to chat? Use the Messenger button on this page.</p>
         <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" autocomplete="name" required placeholder="Your name"/></div>
         <div class="field"><label for="f-biz">Business name *</label><input id="f-biz" name="business" autocomplete="organization" required placeholder="Your business name"/></div>
         <div class="field"><label for="f-contact">Phone or email *</label><input id="f-contact" name="contact" autocomplete="email" required placeholder="Best way to reach you"/></div>
@@ -392,7 +397,7 @@
           <label for="f-text-optin" style="display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--ink);cursor:pointer"><input type="checkbox" id="f-text-optin" name="text-optin" style="width:20px;height:20px;min-height:20px;flex-shrink:0;margin-top:1px;accent-color:var(--emerald)"/><span>Also text me about Seven Hills View services (optional; reply STOP to opt out).</span></label>
         </div>
         <p class="consent">We’ll reply to your request by email or Facebook message. We collect only the details on this form, use them only to reply to you, and never sell your information. You can ask us to delete it at any time by emailing info@sevenhillsview.com. See our Privacy Policy below.</p>
-        <button class="btn btn-gold" type="submit" style="width:100%;color:#0A2E22">Chat on Messenger →</button>
+        <button class="btn btn-dark" id="submitBtn" type="submit" style="width:100%">Send my request →</button>
         <div class="form-status" id="formStatus" role="status"></div>
       </form>
     </div>
@@ -459,6 +464,27 @@
     <div class="copyright"><span>© 2026 Seven Hills View LLC · Based in Phoenix, Arizona · Serving small businesses nationwide. All rights reserved.</span><span><a href="#contact">Message us on Facebook or by email →</a></span></div>
   </div>
 </footer>
+
+<!-- SAMPLE REPORT MODAL -->
+<div class="modal-overlay" id="sampleModal">
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="sampleModalTitle">
+    <button class="modal-close" id="sampleModalClose" type="button" aria-label="Close sample report">×</button>
+    <span class="sample-badge">Sample Report — The View</span>
+    <h3 id="sampleModalTitle">Desert Bloom Landscaping — SAMPLE</h3>
+    <p><strong>SAMPLE — fictional business, illustrative numbers only.</strong> A full example of the one-page monthly report every client receives.</p>
+    <div class="report-rows">
+      <div><span>Calls answered (incl. after hours)</span><b>86</b></div>
+      <div><span>Missed calls texted back within seconds</span><b>23</b></div>
+      <div><span>Review requests sent after completed work</span><b>41</b></div>
+      <div><span>New Google reviews gained</span><b>14</b></div>
+      <div><span>Google rating — start of month → end of month</span><b>4.3 → 4.6</b></div>
+      <div><span>Quotes followed up automatically</span><b>18</b></div>
+      <div><span>Bookings from missed calls</span><b>9</b></div>
+      <div><span>Value of those bookings, at your own prices</span><b>$6,750</b></div>
+    </div>
+    <p class="sample-note">SAMPLE — format illustration only. Your report carries your real numbers, pulled from your Google Business Profile and call log.</p>
+  </div>
+</div>
 
 <script src="assets/js/main.js"></script>
 </body>
