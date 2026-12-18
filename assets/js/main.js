@@ -2,8 +2,8 @@
    Seven Hills View — site scripts
    Plain JavaScript, no framework and no build step.
    1. Contact form: validates the fields, then sends the request to our
-      inbox via FormSubmit (with a prefilled email fallback if sending
-      fails).
+      info@ inbox via Web3Forms (with a prefilled email fallback if
+      sending fails).
    2. Revenue Leak Calculator: updates the estimate as the sliders move.
    3. Sample report: the Proof section's sample report card opens a modal
       with a full fictional sample report.
@@ -37,24 +37,26 @@ document.getElementById('contactForm').addEventListener('submit', function(e){
   var originalText = button.textContent;
   button.disabled = true;
   button.textContent = 'Sending…';
-  fetch('https://formsubmit.co/ajax/info@sevenhillsview.com', {
+  fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
+      access_key: '2b102536-e434-4f13-8d4e-28b0a513ebb7',
+      subject: 'Revenue Leak Report request — ' + biz,
+      from_name: 'Seven Hills View Website',
       name: name,
       business: biz,
       contact: contact,
       need: need,
       message: message,
       'text-optin': optin,
-      _subject: 'Revenue Leak Report request — ' + biz,
-      _template: 'table',
-      _captcha: 'true'
+      botcheck: ''
     })
   }).then(function(res){
     if(!res.ok){ throw new Error('Send failed'); }
     return res.json();
-  }).then(function(){
+  }).then(function(data){
+    if(!data || data.success !== true){ throw new Error('Send failed'); }
     button.disabled = false;
     button.textContent = originalText;
     form.reset();
