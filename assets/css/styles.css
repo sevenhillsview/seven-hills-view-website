@@ -177,15 +177,19 @@ header {
 .brand-mark {
   width: 44px;
   height: 44px;
-  border: 1px solid var(--gold);
-  display: grid;
-  place-items: center;
-  font-family: "Cormorant Garamond",serif;
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--gold-light);
-  letter-spacing: .04em;
+  border-radius: 10px;
+  display: block;
+  object-fit: cover;
   flex-shrink: 0;
+}
+
+.brand-box-logo {
+  width: 118px;
+  height: 118px;
+  border-radius: 18px;
+  display: block;
+  margin: 0 auto 14px;
+  object-fit: cover;
 }
 
 .brand-text {
